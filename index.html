@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Pecahan Seru</title>
+    <script src="/_sdk/data_sdk.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            width: 100%;
+        }
+
+        .app-container {
+            width: 100%;
+            min-height: 100%;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-button.active {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .lesson-section {
+            margin-bottom: 30px;
+        }
+
+        .lesson-section h2 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .fraction-visual {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .fraction-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .fraction-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .fraction-line {
+            width: 60px;
+            height: 3px;
+            background: #333;
+        }
+
+        .pizza-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pizza {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ffd93d;
+            border: 4px solid #f4b223;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pizza-slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 50% 100%);
+            background: #ff6b6b;
+            transform-origin: center;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .score-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .option-button {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            cursor: pointer;
+            background: white;
+            color: #667eea;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-button:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .option-button.correct {
+            background: #51cf66;
+            color: white;
+            border-color: #51cf66;
+            animation: correctPulse 0.6s ease-out;
+        }
+
+        .option-button.incorrect {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes correctPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            75% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .feedback {
+            font-size: 28px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: bounceIn 0.5s;
+        }
+
+        .feedback.correct {
+            background: #d3f9d8;
+            color: #2f9e44;
+        }
+
+        .feedback.incorrect {
+            background: #ffe3e3;
+            color: #c92a2a;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .next-button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: #ffd93d;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .next-button.show {
+            display: inline-block;
+        }
+
+        .next-button:hover {
+            background: #ffcd1f;
+            transform: translateY(-2px);
+        }
+
+        .leaderboard-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            font-size: 18px;
+        }
+
+        .leaderboard-item:nth-child(1) {
+            background: linear-gradient(135deg, #ffd93d, #ffcd1f);
+            border-left-color: #f4b223;
+        }
+
+        .leaderboard-item:nth-child(2) {
+            background: linear-gradient(135deg, #e3e3e3, #d0d0d0);
+            border-left-color: #999;
+        }
+
+        .leaderboard-item:nth-child(3) {
+            background: linear-gradient(135deg, #f4c89a, #e8b77b);
+            border-left-color: #cd853f;
+        }
+
+        .player-rank {
+            font-weight: bold;
+            font-size: 24px;
+            color: #667eea;
+            min-width: 40px;
+        }
+
+        .player-info {
+            flex: 1;
+            margin: 0 20px;
+            font-weight: bold;
+        }
+
+        .player-score {
+            font-weight: bold;
+            font-size: 20px;
+            color: #51cf66;
+        }
+
+        .name-input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .name-input-section input {
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px 0;
+        }
+
+        .start-game-button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            background: #51cf66;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+
+        .start-game-button:hover {
+            background: #40c057;
+            transform: translateY(-2px);
+        }
+
+        .start-game-button:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .visual-fraction-display {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .fraction-block {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .fraction-block.filled {
+            background: #667eea;
+        }
+
+        .fraction-block.empty {
+            background: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #868e96;
+            font-size: 18px;
+        }
+
+        .loading-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fraction-type-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .fraction-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .fraction-type-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .fraction-type-header h3 {
+            margin: 0;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .fraction-type-content {
+            padding: 30px;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .example-box {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 3px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .example-box:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .visual-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .visual-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ee5a52);
+            border-radius: 15px;
+            transition: width 1s ease-out;
+            animation: fillBar 2s ease-out;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0%;
+            }
+        }
+
+        .circle-visual {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .circle-full,
+        .circle-half,
+        .circle-three-quarter {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #51cf66, #37b24d);
+            border: 3px solid #2f9e44;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: popIn 0.5s ease-out;
+        }
+
+        .circle-half {
+            background: linear-gradient(90deg, #51cf66 50%, #e9ecef 50%);
+        }
+
+        .circle-three-quarter {
+            background: linear-gradient(135deg, #51cf66 75%, #e9ecef 0%);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .conversion-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 3px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+        .conversion-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+
+        .conversion-left,
+        .conversion-right {
+            flex: 1;
+            text-align: center;
+        }
+
+        .conversion-arrow {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0 15px;
+            animation: slideRight 1.5s ease-in-out infinite;
+        }
+
+        @keyframes slideRight {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(10px);
+            }
+        }
+
+        .percentage-visual {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .percentage-bar {
+            width: 100%;
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd93d, #f59f00);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+            transition: width 1.5s ease-out;
+            animation: fillPercentage 2s ease-out;
+        }
+
+        @keyframes fillPercentage {
+            from {
+                width: 0%;
+            }
+        }
+
+        .daily-example-card {
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .daily-example-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+            border-color: white;
+        }
+
+        .animated-pizza {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animated-number {
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .info-card {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1 id="app-title">Belajar Pecahan Seru! ���</h1>
+            <p id="welcome-message">Ayo belajar pecahan dengan cara yang menyenangkan!</p>
+        </header>
+        <div class="content-wrapper">
+            <div class="tabs"><button class="tab-button active" data-tab="learn">📚 Belajar</button> <button
+                    class="tab-button" data-tab="game">�� Main Game</button> <button class="tab-button"
+                    data-tab="leaderboard">🏆 Papan Skor</button>
+            </div>
+            <div id="learn-tab" class="tab-content active">
+                <div class="lesson-section">
+                    <h2>Apa itu Pecahan? 🍕</h2>
+                    <p style="font-size: 18px; line-height: 1.6;">Pecahan adalah bagian dari suatu benda yang utuh.
+                        Misalnya, kalau kamu punya 1 pizza dan dipotong jadi 4 bagian sama besar, setiap potong adalah
+                        <strong>1/4</strong> (seperempat) dari pizza!</p>
+                    <div class="fraction-visual">
+                        <div class="fraction-box"><span class="fraction-number">1</span>
+                            <div class="fraction-line"></div><span class="fraction-number">4</span>
+                        </div><span style="font-size: 24px;">=</span>
+                        <div class="pizza-container">
+                            <div class="pizza animated-pizza">
+                                <div class="pizza-slice" style="transform: rotate(0deg);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h2>Bagian-bagian Pecahan 📝</h2>
+                    <div class="fraction-visual">
+                        <div class="info-card"
+                            style="background: linear-gradient(135deg, #e7f5ff, #d0ebff); padding: 25px; border-radius: 15px; flex: 1; min-width: 250px; border: 3px solid #339af0; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                            <div class="fraction-box" style="margin-bottom: 15px;"><span
+                                    class="fraction-number animated-number" style="color: #1864ab;">3</span>
+                                <div class="fraction-line"></div><span class="fraction-number animated-number"
+                                    style="color: #c92a2a;">8</span>
+                            </div>
+                            <p style="font-size: 18px; margin: 10px 0; line-height: 1.8;"><strong
+                                    style="color: #1864ab; font-size: 22px;">3</strong> = Pembilang (bagian yang
+                                diambil)<br><strong style="color: #c92a2a; font-size: 22px;">8</strong> = Penyebut
+                                (jumlah bagian keseluruhan)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h2>🎯 Jenis-jenis Pecahan</h2>
+                    <div class="fraction-type-card">
+                        <div class="fraction-type-header"
+                            style="background: linear-gradient(135deg, #ff6b6b, #ee5a52);">
+                            <h3>1️⃣ Pecahan Biasa</h3>
+                        </div>
+                        <div class="fraction-type-content">
+                            <p style="font-size: 18px; margin-bottom: 15px;">Pecahan yang terdiri dari pembilang dan
+                                penyebut.</p>
+                            <div class="example-grid">
+                                <div class="example-box">
+                                    <div class="fraction-box"><span class="fraction-number"
+                                            style="font-size: 36px;">1</span>
+                                        <div class="fraction-line" style="width: 80px;"></div><span
+                                            class="fraction-number" style="font-size: 36px;">2</span>
+                                    </div>
+                                    <p style="margin-top: 10px; font-weight: bold;">Setengah</p>
+                                    <div class="visual-bar">
+                                        <div class="visual-bar-fill" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                                <div class="example-box">
+                                    <div class="fraction-box"><span class="fraction-number"
+                                            style="font-size: 36px;">3</span>
+                                        <div class="fraction-line" style="width: 80px;"></div><span
+                                            class="fraction-number" style="font-size: 36px;">4</span>
+                                    </div>
+                                    <p style="margin-top: 10px; font-weight: bold;">Tiga perempat</p>
+                                    <div class="visual-bar">
+                                        <div class="visual-bar-fill" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                                <div class="example-box">
+                                    <div class="fraction-box"><span class="fraction-number"
+                                            style="font-size: 36px;">2</span>
+                                        <div class="fraction-line" style="width: 80px;"></div><span
+                                            class="fraction-number" style="font-size: 36px;">5</span>
+                                    </div>
+                                    <p style="margin-top: 10px; font-weight: bold;">Dua perlima</p>
+                                    <div class="visual-bar">
+                                        <div class="visual-bar-fill" style="width: 40%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fraction-type-card">
+                        <div class="fraction-type-header"
+                            style="background: linear-gradient(135deg, #51cf66, #37b24d);">
+                            <h3>2️⃣ Pecahan Campuran</h3>
+                        </div>
+                        <div class="fraction-type-content">
+                            <p style="font-size: 18px; margin-bottom: 15px;">Pecahan yang terdiri dari bilangan bulat
+                                dan pecahan biasa.</p>
+                            <div class="example-grid">
+                                <div class="example-box">
+                                    <div
+                                        style="display: flex; align-items: center; gap: 10px; justify-content: center;">
+                                        <span style="font-size: 48px; font-weight: bold; color: #2f9e44;">1</span>
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 32px;">1</span>
+                                            <div class="fraction-line" style="width: 60px;"></div><span
+                                                class="fraction-number" style="font-size: 32px;">2</span>
+                                        </div>
+                                    </div>
+                                    <p style="margin-top: 10px; font-weight: bold;">Satu setengah</p>
+                                    <div class="circle-visual">
+                                        <div class="circle-full"></div>
+                                        <div class="circle-half"></div>
+                                    </div>
+                                </div>
+                                <div class="example-box">
+                                    <div
+                                        style="display: flex; align-items: center; gap: 10px; justify-content: center;">
+                                        <span style="font-size: 48px; font-weight: bold; color: #2f9e44;">2</span>
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 32px;">3</span>
+                                            <div class="fraction-line" style="width: 60px;"></div><span
+                                                class="fraction-number" style="font-size: 32px;">4</span>
+                                        </div>
+                                    </div>
+                                    <p style="margin-top: 10px; font-weight: bold;">Dua tiga perempat</p>
+                                    <div class="circle-visual">
+                                        <div class="circle-full"></div>
+                                        <div class="circle-full"></div>
+                                        <div class="circle-three-quarter"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fraction-type-card">
+                        <div class="fraction-type-header"
+                            style="background: linear-gradient(135deg, #339af0, #1c7ed6);">
+                            <h3>3️⃣ Pecahan Desimal</h3>
+                        </div>
+                        <div class="fraction-type-content">
+                            <p style="font-size: 18px; margin-bottom: 15px;">Pecahan yang ditulis menggunakan tanda koma
+                                (,) atau titik (.).</p>
+                            <div class="conversion-grid">
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 32px;">1</span>
+                                            <div class="fraction-line" style="width: 60px;"></div><span
+                                                class="fraction-number" style="font-size: 32px;">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #1971c2;">0,5</span>
+                                    </div>
+                                </div>
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 32px;">1</span>
+                                            <div class="fraction-line" style="width: 60px;"></div><span
+                                                class="fraction-number" style="font-size: 32px;">4</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #1971c2;">0,25</span>
+                                    </div>
+                                </div>
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 32px;">3</span>
+                                            <div class="fraction-line" style="width: 60px;"></div><span
+                                                class="fraction-number" style="font-size: 32px;">4</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #1971c2;">0,75</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fraction-type-card">
+                        <div class="fraction-type-header"
+                            style="background: linear-gradient(135deg, #ffd93d, #f59f00);">
+                            <h3>4️⃣ Pecahan Persen (%)</h3>
+                        </div>
+                        <div class="fraction-type-content">
+                            <p style="font-size: 18px; margin-bottom: 15px;">Pecahan yang penyebutnya 100, ditulis
+                                dengan tanda %.</p>
+                            <div class="conversion-grid">
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 28px;">50</span>
+                                            <div class="fraction-line" style="width: 70px;"></div><span
+                                                class="fraction-number" style="font-size: 28px;">100</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #f59f00;">50%</span>
+                                    </div>
+                                </div>
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 28px;">25</span>
+                                            <div class="fraction-line" style="width: 70px;"></div><span
+                                                class="fraction-number" style="font-size: 28px;">100</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #f59f00;">25%</span>
+                                    </div>
+                                </div>
+                                <div class="conversion-box">
+                                    <div class="conversion-left">
+                                        <div class="fraction-box"><span class="fraction-number"
+                                                style="font-size: 28px;">75</span>
+                                            <div class="fraction-line" style="width: 70px;"></div><span
+                                                class="fraction-number" style="font-size: 28px;">100</span>
+                                        </div>
+                                    </div>
+                                    <div class="conversion-arrow">
+                                        →
+                                    </div>
+                                    <div class="conversion-right"><span
+                                            style="font-size: 36px; font-weight: bold; color: #f59f00;">75%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="percentage-visual">
+                                <div class="percentage-bar">
+                                    <div class="percentage-fill" style="width: 50%;">
+                                        50%
+                                    </div>
+                                </div>
+                                <div class="percentage-bar">
+                                    <div class="percentage-fill" style="width: 75%;">
+                                        75%
+                                    </div>
+                                </div>
+                                <div class="percentage-bar">
+                                    <div class="percentage-fill" style="width: 100%;">
+                                        100%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h2>Contoh Pecahan dalam Kehidupan Sehari-hari 🌟</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div class="daily-example-card" style="background: linear-gradient(135deg, #fff3bf, #ffe066);">
+                            <h3 style="color: #f59f00; margin-top: 0;">🍰 Kue</h3>
+                            <p>1 kue dipotong 8, kamu makan 3 potong = <strong>3/8</strong></p>
+                            <p style="color: #f76707; font-weight: bold; margin-top: 10px;">= 0,375 = 37,5%</p>
+                        </div>
+                        <div class="daily-example-card" style="background: linear-gradient(135deg, #d3f9d8, #8ce99a);">
+                            <h3 style="color: #2f9e44; margin-top: 0;">⏰ Waktu</h3>
+                            <p>30 menit = setengah jam = <strong>1/2</strong> jam</p>
+                            <p style="color: #2b8a3e; font-weight: bold; margin-top: 10px;">= 0,5 jam = 50%</p>
+                        </div>
+                        <div class="daily-example-card" style="background: linear-gradient(135deg, #ffdeeb, #fcc2d7);">
+                            <h3 style="color: #c2255c; margin-top: 0;">💧 Air</h3>
+                            <p>1 gelas penuh dibagi 4 = <strong>1/4</strong> gelas</p>
+                            <p style="color: #a61e4d; font-weight: bold; margin-top: 10px;">= 0,25 gelas = 25%</p>
+                        </div>
+                        <div class="daily-example-card" style="background: linear-gradient(135deg, #e7f5ff, #a5d8ff);">
+                            <h3 style="color: #1971c2; margin-top: 0;">�� Baterai</h3>
+                            <p>Baterai 75% = <strong>75/100</strong></p>
+                            <p style="color: #1864ab; font-weight: bold; margin-top: 10px;">= 3/4 = 0,75</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="game-tab" class="tab-content">
+                <div class="game-container">
+                    <div id="name-input-section" class="name-input-section">
+                        <h2 style="color: #667eea; margin-top: 0;">Siapa Namamu? 😊</h2><input type="text"
+                            id="player-name-input" placeholder="Masukkan nama kamu" maxlength="20"> <br><button
+                            class="start-game-button" id="start-game-btn">Mulai Bermain!</button>
+                    </div>
+                    <div id="game-play-section" style="display: none;">
+                        <h2 id="game-title" style="color: #667eea; margin-top: 0;">🎯 Tebak Pecahan!</h2>
+                        <div class="score-board">
+                            <div class="score-item">
+                                ���� <span id="current-player">Pemain</span>
+                            </div>
+                            <div class="score-item">
+                                ⭐ Skor: <span id="current-score">0</span>
+                            </div>
+                            <div class="score-item">
+                                🎯 Soal: <span id="current-question">1</span>/20
+                            </div>
+                        </div>
+                        <div
+                            style="width: 100%; max-width: 600px; margin: 0 auto 20px auto; background: #e9ecef; border-radius: 20px; height: 20px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+                            <div id="progress-bar"
+                                style="height: 100%; background: linear-gradient(90deg, #51cf66, #37b24d); width: 5%; transition: width 0.5s ease-out; border-radius: 20px;">
+                            </div>
+                        </div>
+                        <div class="question-box" id="question-text">
+                            Berapa hasil dari pecahan ini?
+                        </div>
+                        <div class="visual-fraction-display" id="visual-display"></div>
+                        <div class="options-grid" id="options-container"></div>
+                        <div class="feedback" id="feedback"></div><button class="next-button" id="next-button">Soal
+                            Berikutnya ➡️</button>
+                    </div>
+                </div>
+            </div>
+            <div id="leaderboard-tab" class="tab-content">
+                <h2 style="color: #667eea; text-align: center;">🏆 Papan Skor Tertinggi</h2>
+                <ul class="leaderboard-list" id="leaderboard-list">
+                    <li class="empty-state">Belum ada skor tersimpan. Ayo main game dulu! 🎮</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        const defaultConfig = {
+            app_title: "Belajar Pecahan Seru! 🎉",
+            welcome_message: "Ayo belajar pecahan dengan cara yang menyenangkan!",
+            game_title: "🎯 Tebak Pecahan!",
+            background_color: "#667eea",
+            surface_color: "#ffffff",
+            text_color: "#333333",
+            primary_action_color: "#51cf66",
+            secondary_action_color: "#ffd93d",
+            font_family: "Comic Sans MS",
+            font_size: 16
+        };
+
+        let gameState = {
+            playerName: '',
+            score: 0,
+            currentQuestion: 1,
+            totalQuestions: 20,
+            currentAnswer: null,
+            questions: []
+        };
+
+        let allScores = [];
+        let isLoading = false;
+
+        const dataHandler = {
+            onDataChanged(data) {
+                allScores = data.sort((a, b) => b.score - a.score);
+                renderLeaderboard();
+            }
+        };
+
+        async function initializeSdk() {
+            const initResult = await window.dataSdk.init(dataHandler);
+            if (!initResult.isOk) {
+                console.error("Failed to initialize Data SDK");
+            }
+        }
+
+        function generateQuestion() {
+            const questionTypes = ['biasa', 'campuran', 'desimal', 'persen'];
+            const type = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+
+            let question = {
+                type,
+                correctAnswer: '',
+                options: [],
+                text: '',
+                visualData: null
+            };
+
+            if (type === 'biasa') {
+                const numerator = Math.floor(Math.random() * 7) + 1;
+                const denominator = Math.floor(Math.random() * 5) + numerator + 1;
+
+                question.visualData = { numerator, denominator };
+                question.correctAnswer = `${numerator}/${denominator}`;
+                question.text = `<span style="color: #ff6b6b; font-size: 28px;">🔴 Pecahan Biasa</span><br>Gambar di bawah menunjukkan pecahan berapa?`;
+
+                const wrongAnswers = [];
+                while (wrongAnswers.length < 3) {
+                    const wrongNum = Math.floor(Math.random() * 7) + 1;
+                    const wrongDen = Math.floor(Math.random() * 5) + wrongNum + 1;
+                    const wrong = `${wrongNum}/${wrongDen}`;
+                    if (wrong !== question.correctAnswer && !wrongAnswers.includes(wrong)) {
+                        wrongAnswers.push(wrong);
+                    }
+                }
+                question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+
+            } else if (type === 'campuran') {
+                const whole = Math.floor(Math.random() * 3) + 1;
+                const numerator = Math.floor(Math.random() * 3) + 1;
+                const denominator = Math.floor(Math.random() * 3) + numerator + 1;
+
+                question.visualData = { whole, numerator, denominator };
+                question.correctAnswer = `${whole} ${numerator}/${denominator}`;
+                question.text = `<span style="color: #51cf66; font-size: 28px;">🟢 Pecahan Campuran</span><br>Gambar di bawah menunjukkan pecahan campuran berapa?`;
+
+                const wrongAnswers = [];
+                while (wrongAnswers.length < 3) {
+                    const wrongWhole = Math.floor(Math.random() * 3) + 1;
+                    const wrongNum = Math.floor(Math.random() * 3) + 1;
+                    const wrongDen = Math.floor(Math.random() * 3) + wrongNum + 1;
+                    const wrong = `${wrongWhole} ${wrongNum}/${wrongDen}`;
+                    if (wrong !== question.correctAnswer && !wrongAnswers.includes(wrong)) {
+                        wrongAnswers.push(wrong);
+                    }
+                }
+                question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+
+            } else if (type === 'desimal') {
+                const fractions = [
+                    { frac: '1/2', dec: '0,5' },
+                    { frac: '1/4', dec: '0,25' },
+                    { frac: '3/4', dec: '0,75' },
+                    { frac: '1/5', dec: '0,2' },
+                    { frac: '2/5', dec: '0,4' },
+                    { frac: '3/5', dec: '0,6' },
+                    { frac: '4/5', dec: '0,8' },
+                    { frac: '1/10', dec: '0,1' }
+                ];
+                const selected = fractions[Math.floor(Math.random() * fractions.length)];
+
+                const conversionType = Math.random() > 0.5 ? 'toDecimal' : 'toFraction';
+
+                if (conversionType === 'toDecimal') {
+                    question.correctAnswer = selected.dec;
+                    question.text = `<span style="color: #339af0; font-size: 28px;">🔵 Pecahan Desimal</span><br>Ubah pecahan <strong style="font-size: 32px;">${selected.frac}</strong> menjadi desimal!`;
+
+                    const otherDecimals = fractions.filter(f => f.dec !== selected.dec).map(f => f.dec);
+                    const wrongAnswers = [];
+                    while (wrongAnswers.length < 3 && otherDecimals.length > 0) {
+                        const idx = Math.floor(Math.random() * otherDecimals.length);
+                        wrongAnswers.push(otherDecimals[idx]);
+                        otherDecimals.splice(idx, 1);
+                    }
+                    question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+                } else {
+                    question.correctAnswer = selected.frac;
+                    question.text = `<span style="color: #339af0; font-size: 28px;">🔵 Pecahan Desimal</span><br>Ubah desimal <strong style="font-size: 32px;">${selected.dec}</strong> menjadi pecahan!`;
+
+                    const otherFractions = fractions.filter(f => f.frac !== selected.frac).map(f => f.frac);
+                    const wrongAnswers = [];
+                    while (wrongAnswers.length < 3 && otherFractions.length > 0) {
+                        const idx = Math.floor(Math.random() * otherFractions.length);
+                        wrongAnswers.push(otherFractions[idx]);
+                        otherFractions.splice(idx, 1);
+                    }
+                    question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+                }
+
+            } else if (type === 'persen') {
+                const percents = [
+                    { frac: '1/2', perc: '50%' },
+                    { frac: '1/4', perc: '25%' },
+                    { frac: '3/4', perc: '75%' },
+                    { frac: '1/5', perc: '20%' },
+                    { frac: '2/5', perc: '40%' },
+                    { frac: '3/5', perc: '60%' },
+                    { frac: '4/5', perc: '80%' },
+                    { frac: '1/10', perc: '10%' }
+                ];
+                const selected = percents[Math.floor(Math.random() * percents.length)];
+
+                const conversionType = Math.random() > 0.5 ? 'toPercent' : 'toFraction';
+
+                if (conversionType === 'toPercent') {
+                    question.correctAnswer = selected.perc;
+                    question.visualData = null;
+                    question.text = `<span style="color: #ffd93d; font-size: 28px;">🟡 Pecahan Persen</span><br>Ubah pecahan <strong style="font-size: 32px;">${selected.frac}</strong> menjadi persen!`;
+
+                    const otherPercents = percents.filter(p => p.perc !== selected.perc).map(p => p.perc);
+                    const wrongAnswers = [];
+                    while (wrongAnswers.length < 3 && otherPercents.length > 0) {
+                        const idx = Math.floor(Math.random() * otherPercents.length);
+                        wrongAnswers.push(otherPercents[idx]);
+                        otherPercents.splice(idx, 1);
+                    }
+                    question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+                } else {
+                    question.correctAnswer = selected.frac;
+                    question.visualData = null;
+                    question.text = `<span style="color: #ffd93d; font-size: 28px;">🟡 Pecahan Persen</span><br>Ubah persen <strong style="font-size: 32px;">${selected.perc}</strong> menjadi pecahan!`;
+
+                    const otherFractions = percents.filter(p => p.frac !== selected.frac).map(p => p.frac);
+                    const wrongAnswers = [];
+                    while (wrongAnswers.length < 3 && otherFractions.length > 0) {
+                        const idx = Math.floor(Math.random() * otherFractions.length);
+                        wrongAnswers.push(otherFractions[idx]);
+                        otherFractions.splice(idx, 1);
+                    }
+                    question.options = [question.correctAnswer, ...wrongAnswers].sort(() => Math.random() - 0.5);
+                }
+            }
+
+            return question;
+        }
+
+        function generateQuestions() {
+            gameState.questions = [];
+            for (let i = 0; i < gameState.totalQuestions; i++) {
+                gameState.questions.push(generateQuestion());
+            }
+        }
+
+        function displayQuestion() {
+            const question = gameState.questions[gameState.currentQuestion - 1];
+
+            document.getElementById('question-text').innerHTML = question.text;
+            document.getElementById('current-question').textContent = gameState.currentQuestion;
+
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = (gameState.currentQuestion / gameState.totalQuestions) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            const visualDisplay = document.getElementById('visual-display');
+            visualDisplay.innerHTML = '';
+
+            if (question.type === 'biasa' && question.visualData) {
+                visualDisplay.style.display = 'flex';
+                const { numerator, denominator } = question.visualData;
+                for (let i = 0; i < denominator; i++) {
+                    const block = document.createElement('div');
+                    block.className = `fraction-block ${i < numerator ? 'filled' : 'empty'}`;
+                    block.style.animation = `popIn 0.3s ease-out ${i * 0.1}s both`;
+                    visualDisplay.appendChild(block);
+                }
+            } else if (question.type === 'campuran' && question.visualData) {
+                visualDisplay.style.display = 'flex';
+                const { whole, numerator, denominator } = question.visualData;
+
+                for (let w = 0; w < whole; w++) {
+                    const circle = document.createElement('div');
+                    circle.className = 'circle-full';
+                    circle.style.animation = `popIn 0.4s ease-out ${w * 0.2}s both`;
+                    visualDisplay.appendChild(circle);
+                }
+
+                const partialCircle = document.createElement('div');
+                partialCircle.style.width = '60px';
+                partialCircle.style.height = '60px';
+                partialCircle.style.borderRadius = '50%';
+                partialCircle.style.border = '3px solid #2f9e44';
+                partialCircle.style.position = 'relative';
+                partialCircle.style.overflow = 'hidden';
+                partialCircle.style.animation = `popIn 0.4s ease-out ${whole * 0.2}s both`;
+
+                const filled = document.createElement('div');
+                filled.style.position = 'absolute';
+                filled.style.top = '0';
+                filled.style.left = '0';
+                filled.style.width = '100%';
+                filled.style.height = `${(numerator / denominator) * 100}%`;
+                filled.style.background = 'linear-gradient(135deg, #51cf66, #37b24d)';
+
+                partialCircle.appendChild(filled);
+                visualDisplay.appendChild(partialCircle);
+
+            } else if (question.type === 'persen' && question.visualData) {
+                visualDisplay.style.display = 'block';
+                const { percent } = question.visualData;
+
+                const barContainer = document.createElement('div');
+                barContainer.style.width = '100%';
+                barContainer.style.maxWidth = '400px';
+                barContainer.style.margin = '0 auto';
+
+                const bar = document.createElement('div');
+                bar.className = 'percentage-bar';
+
+                const fill = document.createElement('div');
+                fill.className = 'percentage-fill';
+                fill.style.width = `${percent}%`;
+                fill.textContent = '';
+
+                bar.appendChild(fill);
+                barContainer.appendChild(bar);
+                visualDisplay.appendChild(barContainer);
+
+                setTimeout(() => {
+                    fill.textContent = `${percent}%`;
+                }, 1000);
+            } else {
+                visualDisplay.style.display = 'none';
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, idx) => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option;
+                button.style.animation = `slideInUp 0.4s ease-out ${idx * 0.1}s both`;
+                button.onclick = () => checkAnswer(option, question.correctAnswer, button);
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('next-button').className = 'next-button';
+        }
+
+        function checkAnswer(selected, correct, buttonElement) {
+            const allButtons = document.querySelectorAll('.option-button');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correct) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+
+            if (selected === correct) {
+                gameState.score += 10;
+                document.getElementById('current-score').textContent = gameState.score;
+                buttonElement.classList.add('correct');
+                feedback.textContent = '🎉 Benar! Hebat sekali!';
+                feedback.className = 'feedback correct show';
+            } else {
+                buttonElement.classList.add('incorrect');
+                feedback.textContent = `😊 Belum tepat! Jawabannya adalah ${correct}`;
+                feedback.className = 'feedback incorrect show';
+            }
+
+            if (gameState.currentQuestion < gameState.totalQuestions) {
+                document.getElementById('next-button').className = 'next-button show';
+            } else {
+                setTimeout(() => endGame(), 2000);
+            }
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            displayQuestion();
+        }
+
+        async function endGame() {
+            if (isLoading) return;
+
+            if (allScores.length >= 999) {
+                alert('Maaf, papan skor sudah penuh (maksimal 999 pemain). Silakan hapus beberapa skor lama terlebih dahulu.');
+                resetGame();
+                return;
+            }
+
+            isLoading = true;
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '<div class="loading-indicator"></div>';
+
+            const finalScore = {
+                player_name: gameState.playerName,
+                score: gameState.score,
+                level: gameState.totalQuestions,
+                timestamp: new Date().toISOString()
+            };
+
+            const result = await window.dataSdk.create(finalScore);
+
+            isLoading = false;
+
+            if (result.isOk) {
+                alert(`🎊 Permainan Selesai!\n\nNama: ${gameState.playerName}\nSkor Akhir: ${gameState.score}/${gameState.totalQuestions * 10}\n\n✨ Skor kamu sudah tersimpan! Lihat di Papan Skor! 🏆`);
+            } else {
+                alert('Terjadi kesalahan saat menyimpan skor. Silakan coba lagi.');
+            }
+
+            resetGame();
+        }
+
+        function resetGame() {
+            gameState = {
+                playerName: '',
+                score: 0,
+                currentQuestion: 1,
+                totalQuestions: 20,
+                currentAnswer: null,
+                questions: []
+            };
+
+            document.getElementById('name-input-section').style.display = 'block';
+            document.getElementById('game-play-section').style.display = 'none';
+            document.getElementById('player-name-input').value = '';
+            document.getElementById('current-score').textContent = '0';
+        }
+
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+
+            if (allScores.length === 0) {
+                list.innerHTML = '<li class="empty-state">Belum ada skor tersimpan. Ayo main game dulu! 🎮</li>';
+                return;
+            }
+
+            list.innerHTML = '';
+            const topScores = allScores.slice(0, 10);
+
+            topScores.forEach((score, index) => {
+                const li = document.createElement('li');
+                li.className = 'leaderboard-item';
+
+                const medals = ['🥇', '🥈', '🥉'];
+                const medal = index < 3 ? medals[index] : `${index + 1}.`;
+
+                li.innerHTML = `
+          <span class="player-rank">${medal}</span>
+          <span class="player-info">${score.player_name}</span>
+          <span class="player-score">${score.score} poin</span>
+        `;
+
+                list.appendChild(li);
+            });
+        }
+
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                e.target.classList.add('active');
+                const tabName = e.target.dataset.tab;
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        document.getElementById('start-game-btn').addEventListener('click', () => {
+            const nameInput = document.getElementById('player-name-input');
+            const name = nameInput.value.trim();
+
+            if (name === '') {
+                alert('Silakan masukkan nama kamu dulu ya! ��');
+                return;
+            }
+
+            gameState.playerName = name;
+            document.getElementById('current-player').textContent = name;
+
+            document.getElementById('name-input-section').style.display = 'none';
+            document.getElementById('game-play-section').style.display = 'block';
+
+            generateQuestions();
+            displayQuestion();
+        });
+
+        document.getElementById('next-button').addEventListener('click', nextQuestion);
+
+        async function onConfigChange(config) {
+            const appTitle = config.app_title || defaultConfig.app_title;
+            const welcomeMessage = config.welcome_message || defaultConfig.welcome_message;
+            const gameTitle = config.game_title || defaultConfig.game_title;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+
+            document.getElementById('app-title').textContent = appTitle;
+            document.getElementById('welcome-message').textContent = welcomeMessage;
+            document.getElementById('game-title').innerHTML = gameTitle;
+
+            document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${backgroundColor} 100%)`;
+
+            document.querySelectorAll('.tab-content, .name-input-section, .question-box').forEach(el => {
+                el.style.background = surfaceColor;
+            });
+
+            document.querySelectorAll('.lesson-section h2, .game-container h2, #leaderboard-tab h2').forEach(el => {
+                el.style.color = textColor;
+            });
+
+            document.querySelectorAll('.start-game-button').forEach(el => {
+                el.style.background = primaryActionColor;
+            });
+
+            document.querySelectorAll('.tab-button.active, .next-button').forEach(el => {
+                el.style.background = secondaryActionColor;
+            });
+
+            const baseFontStack = 'Arial, sans-serif';
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+            document.querySelector('.header h1').style.fontSize = `${baseSize * 3}px`;
+            document.querySelector('.header p').style.fontSize = `${baseSize * 1.25}px`;
+            document.querySelectorAll('.lesson-section h2').forEach(el => {
+                el.style.fontSize = `${baseSize * 1.75}px`;
+            });
+            document.querySelectorAll('.lesson-section p').forEach(el => {
+                el.style.fontSize = `${baseSize * 1.125}px`;
+            });
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["app_title", config.app_title || defaultConfig.app_title],
+                    ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                    ["game_title", config.game_title || defaultConfig.game_title]
+                ])
+            });
+        }
+
+        initializeSdk();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9aa2568ef705e789',t:'MTc2NTA5Mjg0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
